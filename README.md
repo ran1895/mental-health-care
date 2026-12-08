@@ -2,6 +2,13 @@
 
 一个像素风、暖色的个人精力账本。精力用 `❤️ × N` 表示，事项由你自己添加和编辑。
 
+- **线上地址**：https://ran1895.github.io/mental-health-care/
+- **仓库**：https://github.com/ran1895/mental-health-care
+
+![今日页（演示数据）](preview-today.png)
+
+![历史页（演示数据）](preview-history.png)
+
 ## 直接打开
 
 - **推荐**：双击 `index.html`，用浏览器打开。
