@@ -1,0 +1,20 @@
+Zpix (最像素) v3.3.0
+Copyright (c) SolidZORO
+Project: https://github.com/SolidZORO/zpix-pixel-font
+
+This project embeds the Zpix webfont for a personal, non-commercial use.
+
+License summary from the font author:
+
+- Personal product: FREE
+- Education product: FREE
+- Commercial/business product (single product): USD 1000
+- Commercial/business product (multiple products): contact the author
+- The font may not be modified, decompiled, converted, redistributed, sold,
+  or used to create derivative fonts without permission.
+
+For the full and authoritative license terms, see:
+https://github.com/SolidZORO/zpix-pixel-font
+
+If this project is ever used commercially, obtain the appropriate license
+from the author (solidzoro@live.com).

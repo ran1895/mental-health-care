@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6bd8f">
+  <title>mental health care</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-heart" viewBox="0 0 12 12">
+      <g fill="currentColor">
+        <rect x="3" y="2" width="2" height="1"/>
+        <rect x="7" y="2" width="2" height="1"/>
+        <rect x="2" y="3" width="4" height="1"/>
+        <rect x="6" y="3" width="4" height="1"/>
+        <rect x="1" y="4" width="10" height="2"/>
+        <rect x="2" y="6" width="8" height="1"/>
+        <rect x="3" y="7" width="6" height="1"/>
+        <rect x="4" y="8" width="4" height="1"/>
+        <rect x="5" y="9" width="2" height="1"/>
+        <rect x="2" y="4" width="2" height="1" fill="#ffffff" opacity=".35"/>
+      </g>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 12 12">
+      <g fill="currentColor">
+        <rect x="3" y="1" width="1" height="2"/>
+        <rect x="8" y="1" width="1" height="2"/>
+        <rect x="2" y="2" width="8" height="1"/>
+        <rect x="1" y="3" width="1" height="7"/>
+        <rect x="10" y="3" width="1" height="7"/>
+        <rect x="2" y="9" width="8" height="1"/>
+        <rect x="2" y="5" width="8" height="1"/>
+        <rect x="3" y="6" width="1" height="1"/>
+        <rect x="5" y="6" width="1" height="1"/>
+        <rect x="7" y="6" width="1" height="1"/>
+        <rect x="3" y="8" width="1" height="1"/>
+        <rect x="5" y="8" width="1" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 12 12">
+      <g fill="currentColor">
+        <rect x="5" y="1" width="3" height="1"/>
+        <rect x="4" y="2" width="1" height="1"/>
+        <rect x="8" y="2" width="1" height="2"/>
+        <rect x="3" y="3" width="1" height="3"/>
+        <rect x="8" y="4" width="1" height="2"/>
+        <rect x="4" y="6" width="1" height="1"/>
+        <rect x="8" y="6" width="1" height="1"/>
+        <rect x="5" y="7" width="3" height="1"/>
+        <rect x="9" y="2" width="1" height="1" opacity=".55"/>
+        <rect x="10" y="4" width="1" height="1" opacity=".55"/>
+      </g>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 12 12">
+      <g fill="currentColor">
+        <rect x="5" y="1" width="2" height="2"/>
+        <rect x="5" y="9" width="2" height="2"/>
+        <rect x="1" y="5" width="2" height="2"/>
+        <rect x="9" y="5" width="2" height="2"/>
+        <rect x="4" y="4" width="4" height="4"/>
+        <rect x="2" y="2" width="1" height="1"/>
+        <rect x="9" y="2" width="1" height="1"/>
+        <rect x="2" y="9" width="1" height="1"/>
+        <rect x="9" y="9" width="1" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 12 12">
+      <path d="M5 1h2v4h4v2H7v4H5V7H1V5h4z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 12 12">
+      <g fill="currentColor">
+        <rect x="7" y="2" width="2" height="8"/>
+        <rect x="5" y="4" width="2" height="4"/>
+        <rect x="3" y="5" width="2" height="2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 12 12">
+      <g fill="currentColor">
+        <rect x="3" y="2" width="2" height="8"/>
+        <rect x="5" y="4" width="2" height="4"/>
+        <rect x="7" y="5" width="2" height="2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <div class="sky-strip" aria-hidden="true">
+      <span class="pixel-cloud cloud-a"></span>
+      <span class="pixel-cloud cloud-b"></span>
+      <span class="pixel-sun"></span>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon brand-heart" aria-hidden="true"><use href="#icon-heart"></use></svg>
+        <h1>mental health care</h1>
+      </div>
+      <button id="manageBtn" class="btn btn-small btn-ghost" type="button">管理</button>
+    </header>
+
+    <main id="pageToday" class="page">
+      <section class="status-panel" aria-label="当前精力">
+        <svg class="sun-deco" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        <div class="status-label">今日精力</div>
+        <div id="heartDisplay" class="heart-display" aria-live="polite" aria-atomic="true">
+          <svg class="heart-big" aria-hidden="true"><use href="#icon-heart"></use></svg>
+          <span class="heart-mult" aria-hidden="true">×</span>
+          <span id="energyValue" class="heart-value">5</span>
+        </div>
+        <p id="statusHint" class="status-hint">精力跨天保留 · 睡眠最多回到 5</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>事项</h2>
+          <span class="section-note">点一下，记一次</span>
+        </div>
+        <div id="activityGrid" class="activity-grid"></div>
+      </section>
+
+      <section class="section section-timeline">
+        <div class="section-head">
+          <h2>今日流水</h2>
+          <span id="todayCount" class="section-note"></span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <button id="undoBtn" class="btn btn-wide undo-btn" type="button" disabled>撤销上一步</button>
+      </section>
+    </main>
+
+    <main id="pageHistory" class="page" hidden>
+      <div class="history-top">
+        <div class="segmented" role="tablist" aria-label="历史范围">
+          <button id="weekTab" class="segment-btn active" type="button" role="tab" aria-selected="true">周</button>
+          <button id="monthTab" class="segment-btn" type="button" role="tab" aria-selected="false">月</button>
+        </div>
+      </div>
+      <div class="range-bar">
+        <button id="prevRange" class="btn btn-icon" type="button" aria-label="上一段">
+          <svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+        </button>
+        <span id="rangeLabel" class="range-label"></span>
+        <button id="nextRange" class="btn btn-icon" type="button" aria-label="下一段">
+          <svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+        </button>
+      </div>
+      <div id="historyBody" class="history-body"></div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button id="navToday" class="nav-btn active" type="button" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+        <span>今日</span>
+      </button>
+      <button id="navHistory" class="nav-btn" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+        <span>历史</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="managerModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="manager"></div>
+    <div class="modal-card manager-card" role="dialog" aria-modal="true" aria-labelledby="managerTitle">
+      <header class="modal-head">
+        <h2 id="managerTitle">管理事项</h2>
+        <button class="btn btn-icon btn-close" type="button" data-close="manager" aria-label="关闭">×</button>
+      </header>
+      <div class="modal-body">
+        <section class="sleep-setting">
+          <div class="sleep-info">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+            <div>
+              <strong>睡眠恢复</strong>
+              <span class="muted">睡后结果封顶 5</span>
+            </div>
+          </div>
+          <div class="sleep-control">
+            <span class="prefix" aria-hidden="true">+</span>
+            <label class="sr-only" for="sleepAmountInput">睡眠恢复数值</label>
+            <input id="sleepAmountInput" class="input input-num" type="number" min="1" step="1" inputmode="numeric" value="3">
+            <button id="saveSleepBtn" class="btn btn-small" type="button">保存</button>
+          </div>
+        </section>
+        <p id="sleepError" class="form-error" role="alert"></p>
+
+        <section class="manager-list-section">
+          <div class="section-head">
+            <h3>自定义事项</h3>
+            <span id="activityCount" class="section-note"></span>
+          </div>
+          <div id="managerList" class="manager-list"></div>
+          <button id="addActivityBtn" class="btn btn-wide add-btn" type="button">＋ 添加事项</button>
+        </section>
+
+        <section id="activityFormSection" class="activity-form-section" hidden>
+          <h3 id="activityFormTitle">添加事项</h3>
+          <form id="activityForm" novalidate>
+            <div class="form-field">
+              <label for="activityName">名称</label>
+              <input id="activityName" class="input" type="text" maxlength="20" autocomplete="off" placeholder="例如：散步">
+            </div>
+            <div class="form-field">
+              <span class="field-label">类型</span>
+              <div class="type-toggle" role="group" aria-label="事项类型">
+                <button class="type-btn active" type="button" data-type="gain" aria-pressed="true">加精力</button>
+                <button class="type-btn" type="button" data-type="cost" aria-pressed="false">减精力</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="activityAmount">数值</label>
+                <input id="activityAmount" class="input" type="number" min="1" step="1" inputmode="numeric" value="1">
+              </div>
+              <div class="form-field">
+                <label for="activityThreshold">门槛（可选）</label>
+                <input id="activityThreshold" class="input" type="number" min="0" step="1" inputmode="numeric" placeholder="不填 = 无">
+              </div>
+            </div>
+            <p id="formError" class="form-error" role="alert"></p>
+            <div class="form-actions">
+              <button id="formSubmitBtn" class="btn btn-primary" type="submit">保存</button>
+              <button id="cancelFormBtn" class="btn" type="button">取消</button>
+            </div>
+            <input id="editingId" type="hidden" value="">
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="dayModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="day"></div>
+    <div class="modal-card day-card" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
+      <header class="modal-head">
+        <div class="modal-head-text">
+          <h2 id="dayTitle"></h2>
+          <p id="daySub" class="muted"></p>
+        </div>
+        <button class="btn btn-icon btn-close" type="button" data-close="day" aria-label="关闭">×</button>
+      </header>
+      <div class="modal-body">
+        <div id="dayHeart" class="day-heart"></div>
+        <div id="dayEvents" class="day-events"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="confirm"></div>
+    <div class="modal-card confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">删除事项</h2>
+      <p id="confirmMessage"></p>
+      <div class="form-actions">
+        <button id="confirmCancel" class="btn" type="button">取消</button>
+        <button id="confirmOk" class="btn btn-danger" type="button">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
